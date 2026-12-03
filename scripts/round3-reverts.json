@@ -1,0 +1,64 @@
+{
+  "1-load": [
+    "src/content/storage/documents.js",
+    "        const normalized = normalizeByKind(kind, stored, { stored: true });",
+    "        const normalized = normalizeByKind(kind, stored);"
+  ],
+  "2-limit": [
+    "src/content/domain/core.js",
+    "function validateRecords(records, kind, options = {}) {",
+    "function validateRecords(records, kind, options = {}) {\n    if (records.length > 10000) throw new Error('10000件まで');"
+  ],
+  "3-context": [
+    "src/content/storage/browser.js",
+    "    if (extensionContextId && (typeof chrome === 'undefined' || chrome.runtime?.id !== extensionContextId)) throw new Error('Extension context invalidated. ページを再読込してください。');",
+    ""
+  ],
+  "4-revision": [
+    "src/content/storage/documents.js",
+    "    state.documentMeta[kind] = clone(normalized.document.meta || {});",
+    "    state.documentMeta[kind] = clone(normalized.document.meta || {});\n    state.revisions[kind] = Number(normalized.document.meta?.revision) || state.revisions[kind];"
+  ],
+  "5-retry": [
+    "src/content/storage/documents.js",
+    "state.externalUpdates[kind] = Boolean(result?.conflict || (result?.saved && state.observedRevisions[kind] > result.revision));",
+    "state.externalUpdates[kind] = true;"
+  ],
+  "6-storage": [
+    "src/content/ui/item-tab.js",
+    "async function saveItemEditForm(form) {\n    const existing = state.items.find(item => item.id === state.itemEditingId);\n    const timestamp = nowIso();\n    const kind = normalizeInventoryKind(form.elements.kind.value);\n    const type = normalizeText(form.elements.type.value);\n    const isStorage = kind === 'item' && type === '収納';\n    const priorStorage = storageInfo(existing || {});\n    const storageMode = isStorage ? normalizeStorageMode(form.elements.storageMode.value) : priorStorage.mode;\n    const raw = {\n      id: state.itemEditingId || generateId(),\n      createdAt: existing && isValidIsoTimestamp(existing.createdAt) ? existing.createdAt : timestamp,\n      updatedAt: timestamp,\n      kind,\n      name: form.elements.name.value,\n      type: type || (kind === 'mount' ? '乗物' : ''),\n      level: form.elements.level.value,\n      weight: form.elements.weight.value,\n      price: form.elements.price.value,\n      mountType: kind === 'mount' ? form.elements.mountType.value : '',\n      effect: form.elements.effect.value,\n      storage: !isStorage ? clone(priorStorage) : {\n        mode: storageMode,\n        capacityBonus: storageMode === 'capacity' ? form.elements.storageCapacity.value : 0,\n        targetType: storageMode === 'zeroWeight' ? form.elements.storageTargetType.value : '',\n        maxItemWeight: storageMode === 'zeroWeight' ? form.elements.storageMaxItemWeight.value : 0,\n        maxCount: storageMode === 'zeroWeight' ? form.elements.storageMaxCount.value : 0,\n        note: form.elements.storageNote.value\n      }\n    };\n\n",
+    "async function saveItemEditForm(form) {\n    const existing = state.items.find(item => item.id === state.itemEditingId);\n    const timestamp = nowIso();\n    const kind = normalizeInventoryKind(form.elements.kind.value);\n    const type = normalizeText(form.elements.type.value);\n    const isStorage = kind === 'item' && type === '収納';\n    const storageMode = isStorage ? normalizeStorageMode(form.elements.storageMode.value) : 'none';\n    const raw = {\n      id: state.itemEditingId || generateId(),\n      createdAt: existing && isValidIsoTimestamp(existing.createdAt) ? existing.createdAt : timestamp,\n      updatedAt: timestamp,\n      kind,\n      name: form.elements.name.value,\n      type: type || (kind === 'mount' ? '乗物' : ''),\n      level: form.elements.level.value,\n      weight: form.elements.weight.value,\n      price: form.elements.price.value,\n      mountType: kind === 'mount' ? form.elements.mountType.value : '',\n      effect: form.elements.effect.value,\n      storage: {\n        mode: storageMode,\n        capacityBonus: storageMode === 'capacity' ? form.elements.storageCapacity.value : 0,\n        targetType: storageMode === 'zeroWeight' ? form.elements.storageTargetType.value : '',\n        maxItemWeight: storageMode === 'zeroWeight' ? form.elements.storageMaxItemWeight.value : 0,\n        maxCount: storageMode === 'zeroWeight' ? form.elements.storageMaxCount.value : 0,\n        note: storageMode === 'zeroWeight' ? form.elements.storageNote.value : ''\n      }\n    };\n\n"
+  ],
+  "7-decode": [
+    "src/content/ui/data-tab.js",
+    "const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());",
+    "const text = await file.text();"
+  ],
+  "8-description": [
+    "src/content/ui/dom.js",
+    "{ item.note = el.value; item.effectMemo = ''; }",
+    "item.note = el.value;"
+  ],
+  "8-link": [
+    [
+      "src/content/ui/panel.js",
+      "      if (el.closest('form') && !el.closest('form').closest('.ytar2e-bulk-add')) continue;\n      if (el.type === 'search' || el.name.startsWith('filter-') || !el.closest('.ytar2e-bulk-add, .ytar2e-json-paste')) continue;",
+      "      if (el.type === 'search' || el.name.startsWith('filter-')) continue;"
+    ],
+    [
+      "src/content/ui/panel.js",
+      "    captureBulkInputs(content);",
+      ""
+    ]
+  ],
+  "9-undo": [
+    "src/content/sheet/equipment.js",
+    "if (!sheetWritesMatch(writes))",
+    "if (false)"
+  ],
+  "10-canonical": [
+    "src/background.js",
+    "return JSON.stringify(canonical(copy));",
+    "return JSON.stringify(copy);"
+  ]
+}

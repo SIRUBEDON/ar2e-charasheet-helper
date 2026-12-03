@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "items": [
+    {
+      "id": "sample-tool-set",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "kind": "item",
+      "name": "サンプル道具セット",
+      "type": "道具",
+      "level": 1,
+      "weight": 5,
+      "price": 10,
+      "mountType": "",
+      "effect": "動作確認用の道具セット風ダミーデータ。実データではありません。",
+      "storage": {
+        "mode": "none",
+        "capacityBonus": 0,
+        "targetType": "",
+        "maxItemWeight": 0,
+        "maxCount": 0,
+        "note": ""
+      }
+    },
+    {
+      "id": "sample-recovery-item",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "kind": "item",
+      "name": "サンプル回復アイテム",
+      "type": "ポーション",
+      "level": 1,
+      "weight": 1,
+      "price": 30,
+      "mountType": "",
+      "effect": "動作確認用の回復アイテム風ダミーデータ。実データではありません。",
+      "storage": {
+        "mode": "none",
+        "capacityBonus": 0,
+        "targetType": "",
+        "maxItemWeight": 0,
+        "maxCount": 0,
+        "note": ""
+      }
+    },
+    {
+      "id": "sample-storage-bag",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "kind": "item",
+      "name": "サンプル収納袋",
+      "type": "収納",
+      "level": 1,
+      "weight": 0,
+      "price": 30,
+      "mountType": "",
+      "effect": "動作確認用の携帯可能重量サンプル。実データではありません。",
+      "storage": {
+        "mode": "capacity",
+        "capacityBonus": 5,
+        "targetType": "",
+        "maxItemWeight": 0,
+        "maxCount": 0,
+        "note": "収納効果の反映は手入力。"
+      }
+    },
+    {
+      "id": "sample-zero-weight-holder",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "kind": "item",
+      "name": "サンプル小物入れ",
+      "type": "収納",
+      "level": 1,
+      "weight": 0,
+      "price": 150,
+      "mountType": "",
+      "effect": "動作確認用の収納条件サンプル。実データではありません。",
+      "storage": {
+        "mode": "zeroWeight",
+        "capacityBonus": 0,
+        "targetType": "ポーション",
+        "maxItemWeight": 1,
+        "maxCount": 5,
+        "note": "重量0扱いの反映は所持品欄で手入力。"
+      }
+    },
+    {
+      "id": "sample-mount-a",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "kind": "mount",
+      "name": "サンプル乗物A",
+      "type": "乗物",
+      "level": 1,
+      "weight": "―",
+      "price": 500,
+      "mountType": "個人",
+      "effect": "動作確認用の乗物サンプル。実データではありません。",
+      "storage": {
+        "mode": "capacity",
+        "capacityBonus": 0,
+        "targetType": "",
+        "maxItemWeight": 0,
+        "maxCount": 0,
+        "note": "積載量はルールブック参照。"
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-dummy-basic",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル基本セット",
+      "itemIds": [
+        "sample-tool-set",
+        "sample-storage-bag",
+        "sample-recovery-item"
+      ],
+      "itemNames": [],
+      "note": "動作確認用の所持品プリセット。実データではありません。"
+    }
+  ]
+}

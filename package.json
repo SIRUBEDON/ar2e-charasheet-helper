@@ -1,0 +1,24 @@
+{
+    "name":  "ar2e-charasheet-helper",
+    "version":  "0.3.0",
+    "description":  "Chrome extension that assists AR2E equipment, skill, and item entry on supported character sheets.",
+    "scripts":  {
+                    "check":  "node scripts/check.js \u0026\u0026 npm run lint",
+                    "test":  "node --test scripts/regression.test.js",
+                    "package:store":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-store.ps1",
+                    "postinstall":  "playwright install chromium",
+                    "lint":  "eslint src scripts",
+                    "test:audit-mutations":  "node scripts/audit-mutation-test.js"
+                },
+    "license":  "MIT",
+    "devDependencies":  {
+                            "acorn":  "^8.19.0",
+                            "acorn-walk":  "^8.3.5",
+                            "eslint":  "^10.15.0",
+                            "globals":  "^17.14.0",
+                            "playwright":  "^1.65.1"
+                        },
+    "engines":  {
+                    "node":  "\u003e=22"
+                }
+}

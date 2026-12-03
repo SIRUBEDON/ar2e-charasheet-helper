@@ -1,0 +1,71 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+
+module.exports = async function checkInteractionRegressions(browser, root) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  try {
+    await page.goto(pathToFileURL(path.join(root, 'test/fixture.html')).href + '?mode=blanksheet');
+    await require('./content-loader').inject(page, root);
+    await page.locator('#ytar2e-toggle').waitFor();
+    const input = page.locator('[name=armamentHandRName]');
+    await input.fill('片手武器');
+    await page.locator('#ytar2e-suggest [role=option]').first().waitFor();
+    await page.keyboard.press('Enter');
+    assert.equal(await input.inputValue(), 'サンプル片手武器A', 'F18 Enter transfers the initially selected first candidate');
+    await input.fill('片手武器');
+    await page.locator('#ytar2e-suggest [role=option]').first().waitFor();
+    await input.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+    assert.equal(await input.inputValue(), '片手武器', 'IME confirmation must not transfer');
+    await page.keyboard.press('Enter');
+    assert.equal(await input.inputValue(), 'サンプル片手武器A');
+    await page.goto(pathToFileURL(path.join(root, 'test/hokanjo-fixture.html')).href);
+    await require('./content-loader').inject(page, root);
+    await page.locator('#ytar2e-toggle').waitFor({ state: 'attached' });
+    await page.evaluate(() => {
+      const select = document.getElementsByName('IR_id')[0];
+      select.add(new Option('Existing', '321'));
+      select.value = '321';
+      document.getElementsByName('IR_Auto_Select')[0].checked = false;
+    });
+    await page.locator('[data-ytar2e-hokanjo-slot=HandR]').fill('片手武器');
+    assert.equal(await page.locator('[name=IR_id]').inputValue(), '321', 'searching must preserve the existing selection');
+    assert.equal(await page.locator('[name=IR_Auto_Select]').isChecked(), false);
+    await page.evaluate(() => {
+      const t = window.YTAR2EEquipmentHelper.__test;
+      t.setSkillsForTest([{ name: 'Row Target', source: 'add', timing: 'メジャー' }]);
+      const original = document.getElementsByName('skill_name[]')[0].closest('tr');
+      const clone = original.cloneNode(true);
+      original.parentElement.insertBefore(clone, original);
+    });
+    const skill = page.locator('[name="skill_name[]"]').nth(1);
+    await skill.fill('Row');
+    await page.locator('#ytar2e-suggest [role=option]').first().waitFor();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    assert.equal(await skill.inputValue(), 'Row Target', 'a moved row must receive its own suggestion');
+    assert.equal(await page.locator('[name="skill_name[]"]').first().inputValue(), '');
+    await page.locator('.ytar2e-toast-action').last().click();
+    assert.equal(await skill.inputValue(), 'Row', 'skill undo must restore the typed input and all overwritten fields');
+    await page.goto(pathToFileURL(path.join(root, 'test/fixture.html')).href + '?mode=blanksheet');
+    await require('./content-loader').inject(page, root);
+    await page.locator('#ytar2e-toggle').click();
+    await page.locator('.ytar2e-kind-button', { hasText: 'アイテム' }).click();
+    const card = page.locator('.ytar2e-card').filter({ has: page.locator('.ytar2e-card-title', { hasText: 'サンプル道具セット' }) }).first();
+    const beforeItems = await page.locator('[name=items]').inputValue();
+    await card.getByRole('button', { name: '所持品へ追加', exact: true }).click();
+    assert.notEqual(await page.locator('[name=items]').inputValue(), beforeItems);
+    await page.locator('.ytar2e-toast-action').last().click();
+    assert.equal(await page.locator('[name=items]').inputValue(), beforeItems);
+    const beforeCash = await page.locator('[name=cashbook]').inputValue();
+    await card.getByRole('button', { name: '収支へ購入反映', exact: true }).click();
+    assert.notEqual(await page.locator('[name=cashbook]').inputValue(), beforeCash);
+    await page.locator('.ytar2e-toast-action').last().click();
+    assert.equal(await page.locator('[name=cashbook]').inputValue(), beforeCash);
+    await card.getByRole('button', { name: '所持品へ追加', exact: true }).click();
+    await page.locator('[name=items]').fill('New manual edit');
+    await page.locator('.ytar2e-toast-action').last().click();
+    assert.equal(await page.locator('[name=items]').inputValue(), 'New manual edit', 'undo must preserve later manual edits');
+  } finally { await page.close(); }
+};

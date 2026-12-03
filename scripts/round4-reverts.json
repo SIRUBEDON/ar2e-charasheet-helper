@@ -1,0 +1,63 @@
+{
+  "N-01-new-item": [
+    [
+      "src/content/ui/item-tab.js",
+      "const priorStorage = storageInfo(existing || {});",
+      "const priorStorage = storageInfo(existing || state.itemEditDraft || {});"
+    ],
+    [
+      "src/content/ui/dom.js",
+      "          if (form.elements.kind?.value !== 'item' || normalizeText(form.elements.type?.value) !== '収納') continue;\n",
+      ""
+    ]
+  ],
+  "N-01-save-guard": [
+    [
+      "src/content/ui/item-tab.js",
+      "const priorStorage = storageInfo(existing || {});",
+      "const priorStorage = storageInfo(existing || state.itemEditDraft || {});"
+    ]
+  ],
+  "N-03-generic-retry": [
+    [
+      "src/content/ui/dom.js",
+      "showToast('転記先が後から変更されています。現在の入力を保護して取り消しを中止しました。');\n        return false;",
+      "showToast('転記先が後から変更されています。現在の入力を保護して取り消しを中止しました。');\n        return;"
+    ]
+  ],
+  "9-owned-fields": [
+    [
+      "src/content/sheet/equipment.js",
+      "function equipmentSheetActionWithUndo(label, action, slot, rootDocument, targetWindow) {\n    const { result, writes } = captureSheetWrites(action);\n    if (result && canShowSheetUndo(rootDocument)) {\n      showUndoToast(label, () => {\n        if (!sheetWritesMatch(writes)) { showToast('転記先が後から変更されています。現在の入力を保護しました。'); return false; }\n        restoreSheetWrites(writes);\n        if (isHokanjoSheet(rootDocument)) callHokanjoEquipmentCalculators(slot, rootDocument, targetWindow);\n        else callWindowFunction(targetWindow, 'calcBattle');\n        showToast('元に戻しました');\n      });\n    }\n    return result;\n  }\n\n",
+      "function slotSnapshotFieldNames(slot, rootDocument = document) {\n    if (isHokanjoSheet(rootDocument)) {\n      const def = hokanjoSlotDef(slot);\n      if (!def) return [];\n      const fields = [\n        `${def.prefix}_Auto_Select`,\n        `${def.prefix}_id`,\n        `V_${def.prefix}_id`,\n        `${def.prefix}_name`,\n        `${def.prefix}_weight`,\n        `${def.prefix}_price`,\n        `${def.prefix}_only_cls`,\n        `${def.prefix}_memo`,\n        `${def.prefix}_type`,\n        `${def.prefix}_lv`,\n        `${def.battlePrefix}1`,\n        `${def.battlePrefix}2`,\n        `${def.battlePrefix}3`,\n        `${def.battlePrefix}4`,\n        `${def.battlePrefix}5`,\n        `${def.battlePrefix}6`,\n        `${def.battlePrefix}7`\n      ];\n      if (def.hasRange) fields.push(`${def.prefix}_shatei`);\n      return fields;\n    }\n    const slotDef = Object.hasOwn(SLOT_DEFS, slot) ? SLOT_DEFS[slot] : null;\n    return slotDef ? slotDef.fields.map(field => `${slotDef.prefix}${field}`) : [];\n  }\n\nfunction captureSlotSnapshot(slot, rootDocument = document) {\n    const fields = [];\n    for (const fieldName of slotSnapshotFieldNames(slot, rootDocument)) {\n      const field = getField(rootDocument, fieldName);\n      if (!field) continue;\n      fields.push({\n        name: fieldName,\n        value: field.value,\n        checked: Boolean(field.checked),\n        hasChecked: 'checked' in field,\n        display: field.style?.display\n      });\n    }\n    return { slot, fields, hokanjo: isHokanjoSheet(rootDocument) };\n  }\n\nfunction restoreSlotSnapshot(snapshot, rootDocument = document, targetWindow = window) {\n    if (!snapshot || !Array.isArray(snapshot.fields)) return false;\n    let restored = false;\n    for (const entry of snapshot.fields) {\n      const field = getField(rootDocument, entry.name);\n      if (!field) continue;\n      if (entry.hasChecked) field.checked = entry.checked;\n      restored = setElementValue(field, entry.value) || restored;\n    }\n    if (snapshot.hokanjo) {\n      callHokanjoEquipmentCalculators(snapshot.slot, rootDocument, targetWindow);\n    } else {\n      callWindowFunction(targetWindow, 'calcBattle');\n    }\n    for (const entry of snapshot.fields) {\n      const field = getField(rootDocument, entry.name);\n      if (field?.style && entry.display != null) field.style.display = entry.display;\n    }\n    return restored;\n  }\n\nfunction equipmentSheetActionWithUndo(label, action, slot, rootDocument, targetWindow) {\n    const snapshot = captureSlotSnapshot(slot, rootDocument);\n    const result = action();\n    const after = captureSlotSnapshot(slot, rootDocument);\n    if (result && canShowSheetUndo(rootDocument)) {\n      showUndoToast(label, () => {\n        if (JSON.stringify(captureSlotSnapshot(slot, rootDocument)) !== JSON.stringify(after)) { showToast('転記先が後から変更されています。現在の入力を保護しました。'); return false; }\n        restoreSlotSnapshot(snapshot, rootDocument, targetWindow);\n        showToast('元に戻しました');\n      });\n    }\n    return result;\n  }\n\n"
+    ]
+  ],
+  "T-07-single-purchase": [
+    [
+      "src/content/sheet/cashbook.js",
+      "showUndoToast('購入を収支へ反映しました', () => {\n        if (JSON.stringify(captureCashbookSnapshot(rootDocument)) !== after)",
+      "showUndoToast('購入を収支へ反映しました', () => {\n        if (false)"
+    ]
+  ],
+  "T-07-bulk-purchase": [
+    [
+      "src/content/sheet/cashbook.js",
+      "showUndoToast(`${result.count}件、合計${result.total}Gを収支へ反映しました`, () => {\n        if (JSON.stringify(captureCashbookSnapshot(rootDocument)) !== after)",
+      "showUndoToast(`${result.count}件、合計${result.total}Gを収支へ反映しました`, () => {\n        if (false)"
+    ]
+  ],
+  "T-07-remarks-link": [
+    [
+      "src/content/sheet/link.js",
+      "showUndoToast('リンク効果を備考へ転記しました', () => {\n        if (JSON.stringify(captureLinkSummarySnapshot(rootDocument)) !== after)",
+      "showUndoToast('リンク効果を備考へ転記しました', () => {\n        if (false)"
+    ]
+  ],
+  "F2-import-choice": [
+    [
+      "src/content/storage/import.js",
+      "if (inspection.issues.length) {",
+      "if (false) {"
+    ]
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Field names, six equipment slots and native checkbox controls checked against the public ara2_pc_making.html on 2026-11-24. Handwritten fixture. -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AR2E hokanjo helper fixture</title>
+</head>
+<body>
+  <form name="MAKING">
+    <input name="game" value="ara2" type="hidden">
+    <select name="SL_level"><option value="1" selected>1</option></select>
+
+    <table id="Table_battle">
+      <tbody>
+        <tr>
+          <th>右</th>
+          <td><input type="checkbox" name="IR_Auto_Select" value="1"></td>
+          <td>
+            <input name="IR_name" id="IR_name" type="text" style="display:none">
+            <input name="V_IR_id" id="V_IR_id" type="hidden" value="0">
+            <select name="IR_id" id="IR_id"><option value="0">----</option></select>
+          </td>
+          <td><input name="BIR1" type="text"></td>
+          <td><input name="BIR2" type="text"></td>
+          <td><input name="BIR3" type="text"></td>
+          <td><input name="BIR4" type="text"></td>
+          <td><input name="BIR5" type="text"></td>
+          <td><input name="BIR6" type="text"></td>
+          <td><input name="BIR7" type="text"></td>
+          <td><input name="IR_shatei" type="text"></td>
+          <td><input name="IR_type" type="text"></td>
+          <td><input name="IR_lv" type="text"></td>
+        </tr>
+        <tr>
+          <th>左</th>
+          <td><input type="checkbox" name="IL_Auto_Select" value="1"></td>
+          <td><input name="IL_name" type="text" style="display:none"><input name="V_IL_id" type="hidden" value="0"><select name="IL_id"><option value="0">----</option></select></td>
+          <td><input name="BIL1" type="text"></td><td><input name="BIL2" type="text"></td><td><input name="BIL3" type="text"></td><td><input name="BIL4" type="text"></td><td><input name="BIL5" type="text"></td><td><input name="BIL6" type="text"></td><td><input name="BIL7" type="text"></td><td><input name="IL_shatei" type="text"></td><td><input name="IL_type" type="text"></td><td><input name="IL_lv" type="text"></td>
+        </tr>
+        <tr>
+          <th>頭</th>
+          <td><input type="checkbox" name="IH_Auto_Select" value="1"></td>
+          <td><input name="IH_name" type="text" style="display:none"><input name="V_IH_id" type="hidden" value="0"><select name="IH_id"><option value="0">----</option></select></td>
+          <td><input name="BIH1" type="text"></td><td><input name="BIH2" type="text"></td><td><input name="BIH3" type="text"></td><td><input name="BIH4" type="text"></td><td><input name="BIH5" type="text"></td><td><input name="BIH6" type="text"></td><td><input name="BIH7" type="text"></td><td><input name="IH_type" type="text"></td><td><input name="IH_lv" type="text"></td>
+        </tr>
+        <tr>
+          <th>胴</th>
+          <td><input type="checkbox" name="IB_Auto_Select" value="1"></td>
+          <td><input name="IB_name" type="text" style="display:none"><input name="V_IB_id" type="hidden" value="0"><select name="IB_id"><option value="0">----</option></select></td>
+          <td><input name="BIB1" type="text"></td><td><input name="BIB2" type="text"></td><td><input name="BIB3" type="text"></td><td><input name="BIB4" type="text"></td><td><input name="BIB5" type="text"></td><td><input name="BIB6" type="text"></td><td><input name="BIB7" type="text"></td><td><input name="IB_type" type="text"></td><td><input name="IB_lv" type="text"></td>
+        </tr>
+        <tr>
+          <th>補</th>
+          <td><input type="checkbox" name="IS_Auto_Select" value="1"></td>
+          <td><input name="IS_name" type="text" style="display:none"><input name="V_IS_id" type="hidden" value="0"><select name="IS_id"><option value="0">----</option></select></td>
+          <td><input name="BIS1" type="text"></td><td><input name="BIS2" type="text"></td><td><input name="BIS3" type="text"></td><td><input name="BIS4" type="text"></td><td><input name="BIS5" type="text"></td><td><input name="BIS6" type="text"></td><td><input name="BIS7" type="text"></td><td><input name="IS_type" type="text"></td><td><input name="IS_lv" type="text"></td>
+        </tr>
+        <tr>
+          <th>装</th>
+          <td><input type="checkbox" name="IA_Auto_Select" value="1"></td>
+          <td><input name="IA_name" type="text" style="display:none"><input name="V_IA_id" type="hidden" value="0"><select name="IA_id"><option value="0">----</option></select></td>
+          <td><input name="BIA1" type="text"></td><td><input name="BIA2" type="text"></td><td><input name="BIA3" type="text"></td><td><input name="BIA4" type="text"></td><td><input name="BIA5" type="text"></td><td><input name="BIA6" type="text"></td><td><input name="BIA7" type="text"></td><td><input name="IA_type" type="text"></td><td><input name="IA_lv" type="text"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span id="IR_Item_name"></span>
+    <span id="IL_Item_name"></span>
+    <span id="IH_Item_name"></span>
+    <span id="IB_Item_name"></span>
+    <span id="IS_Item_name"></span>
+    <span id="IA_Item_name"></span>
+    <input name="IR_weight" type="text">
+    <input name="IR_price" type="text">
+    <input name="IR_only_cls" type="text">
+    <input name="IR_memo" type="text">
+    <input name="IL_weight" type="text"><input name="IL_price" type="text"><input name="IL_only_cls" type="text"><input name="IL_memo" type="text">
+    <input name="IH_weight" type="text"><input name="IH_price" type="text"><input name="IH_only_cls" type="text"><input name="IH_memo" type="text">
+    <input name="IB_weight" type="text"><input name="IB_price" type="text"><input name="IB_only_cls" type="text"><input name="IB_memo" type="text">
+    <input name="IS_weight" type="text"><input name="IS_price" type="text"><input name="IS_only_cls" type="text"><input name="IS_memo" type="text">
+    <input name="IA_weight" type="text"><input name="IA_price" type="text"><input name="IA_only_cls" type="text"><input name="IA_memo" type="text">
+    <input name="money" type="text" value="500">
+
+    <table id="Table_item">
+      <tbody>
+        <tr>
+          <td><input name="item_name[]" type="text"></td>
+          <td><input name="item_weight[]" type="text"></td>
+          <td><input name="item_price[]" type="text"></td>
+          <td><input name="item_memo[]" type="text"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table id="Table_skill">
+      <tbody>
+        <tr>
+          <td><input name="skill_name[]" type="text"></td>
+          <td><select name="S_skill_lv[]"><option value="0">★</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><input name="skill_lv[]" type="hidden" value="1"></td>
+          <td><input name="skill_timing[]" type="text"></td>
+          <td><input name="skill_hantei[]" type="text"></td>
+          <td><input name="skill_taisho[]" type="text"></td>
+          <td><input name="skill_range[]" type="text"></td>
+          <td><input name="skill_cost[]" type="text"></td>
+          <td><input name="skill_page[]" type="text"></td>
+          <td><input name="skill_memo[]" type="text"></td>
+          <td><input name="skill_shozoku[]" type="text"></td>
+        </tr>
+      </tbody>
+    </table>
+    <table id="Table_ippanskill">
+      <tbody>
+        <tr>
+          <td><input name="ippanskill_name[]" type="text"></td>
+          <td><select name="S_ippanskill_lv[]"><option value="0">★</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><input name="ippanskill_lv[]" type="hidden" value="1"></td>
+          <td><input name="ippanskill_timing[]" type="text"></td>
+          <td><input name="ippanskill_hantei[]" type="text"></td>
+          <td><input name="ippanskill_taisho[]" type="text"></td>
+          <td><input name="ippanskill_range[]" type="text"></td>
+          <td><input name="ippanskill_cost[]" type="text"></td>
+          <td><input name="ippanskill_page[]" type="text"></td>
+          <td><input name="ippanskill_memo[]" type="text"></td>
+          <td><input name="ippanskill_shozoku[]" type="text"></td>
+        </tr>
+      </tbody>
+    </table>
+    <input name="m_cls_skill_name" type="text">
+    <input name="shuzoku_skill_name" type="text">
+  </form>
+  <script>
+    window.__chgItemInputCalls = 0;
+    window.__chgBattleCalls = 0;
+    window.__chgPriceCalls = 0;
+    window.__chgWeightCalls = 0;
+    window.__chgItemWeightCalls = 0;
+    window.__chgItemPriceCalls = 0;
+    window.__changeSkillLevelCalls = 0;
+    window.chgItemInput = function (code) {
+      window.__chgItemInputCalls += 1;
+      const prefix = 'I' + code;
+      document.querySelector(`[name="${prefix}_name"]`).style.display = '';
+      document.querySelector(`[name="${prefix}_id"]`).style.display = 'none';
+    };
+    window.chgItemName = function (code) {
+      const prefix = 'I' + code;
+      document.getElementById(`${prefix}_Item_name`).textContent = document.querySelector(`[name="${prefix}_name"]`).value;
+    };
+    window.chgBattle = function () { window.__chgBattleCalls += 1; };
+    window.chgPrice = function () { window.__chgPriceCalls += 1; };
+    window.chgWeight = function () { window.__chgWeightCalls += 1; };
+    window.chgItemWeight = function () { window.__chgItemWeightCalls += 1; };
+    window.chgItemPrice = function () { window.__chgItemPriceCalls += 1; };
+    window.cE = function () {};
+    window.changeSkillLevel = function () { window.__changeSkillLevelCalls += 1; };
+    window.addLineSkill = function () {};
+    window.addLineippanSkill = function () {
+      const body = document.querySelector('#Table_ippanskill tbody');
+      const row = body.querySelector('tr').cloneNode(true);
+      row.querySelectorAll('input').forEach(input => { input.value = input.type === 'hidden' ? '1' : ''; });
+      row.querySelectorAll('select').forEach(select => { select.value = '1'; });
+      body.appendChild(row);
+    };
+    window.addLineItem = function () {
+      const row = document.createElement('tr');
+      row.innerHTML = '<td><input name="item_name[]" type="text"></td><td><input name="item_weight[]" type="text"></td><td><input name="item_price[]" type="text"></td><td><input name="item_memo[]" type="text"></td>';
+      document.querySelector('#Table_item tbody').appendChild(row);
+    };
+  </script>
+</body>
+</html>

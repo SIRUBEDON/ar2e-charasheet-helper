@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "skills": [
+    {
+      "id": "sample-attack-skill",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル攻撃スキル",
+      "slMax": 1,
+      "timing": "メジャー",
+      "roll": "命中判定",
+      "target": "単体",
+      "range": "武器",
+      "cost": 4,
+      "reqd": "―",
+      "source": "general",
+      "raceName": "",
+      "category": "",
+      "effect": "動作確認用の攻撃スキル風ダミーテキスト。実データではありません。"
+    },
+    {
+      "id": "sample-defense-skill",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル防御スキル",
+      "slMax": 1,
+      "timing": "DRの直後",
+      "roll": "自動成功",
+      "target": "単体",
+      "range": "20m",
+      "cost": 3,
+      "reqd": "防御中1回",
+      "source": "general",
+      "raceName": "",
+      "category": "魔術",
+      "effect": "動作確認用の防御スキル風ダミーテキスト。実データではありません。"
+    }
+  ]
+}

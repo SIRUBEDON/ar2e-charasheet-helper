@@ -1,0 +1,90 @@
+{
+  "undoHandlerNeverRuns": [
+    "showToast(message, [{ label: '元に戻す', handler: onUndo }]);",
+    "showToast(message, [{ label: '元に戻す', handler: () => {} }]);"
+  ],
+  "levelWarningOff": [
+    "return equipLevel > 0 && currentLevel > 0 && equipLevel > currentLevel;",
+    "return false;"
+  ],
+  "otherTabListenerOff": [
+    "if (!hasChromeStorage() || !chrome.storage.onChanged || state.storageChangeAttached) return;",
+    "return;"
+  ],
+  "saveJsonFileNoop": [
+    "async function saveJsonFile() {\n    const kind = state.activeKind;",
+    "async function saveJsonFile() {\n    return;\n    const kind = state.activeKind;"
+  ],
+  "openJsonFileNoop": [
+    "async function openJsonFile() {\n    const kind = state.activeKind;",
+    "async function openJsonFile() {\n    return;\n    const kind = state.activeKind;"
+  ],
+  "downloadJsonNoop": [
+    "async function downloadJson(options = {}) {\n    const kind = state.activeKind;",
+    "async function downloadJson(options = {}) {\n    return;\n    const kind = state.activeKind;"
+  ],
+  "restoreBundledThrows": [
+    "async function restoreBundledDocument(kind = state.activeKind) {",
+    "async function restoreBundledDocument(kind = state.activeKind) {\n    throw new Error('mutated');"
+  ],
+  "detectLevelZero": [
+    "function detectCharacterLevel(rootDocument = document) {",
+    "function detectCharacterLevel(rootDocument = document) {\n    return 0;"
+  ],
+  "panelWidthNotSaved": [
+    "storageSet(PANEL_WIDTH_STORAGE_KEY, state.panelWidth).catch(handleBrowserSaveError);",
+    "void 0;"
+  ],
+  "panelCollapsedNotSaved": [
+    "storageSet(PANEL_COLLAPSED_STORAGE_KEY, Boolean(collapsed)).catch(handleBrowserSaveError);",
+    "void collapsed;"
+  ],
+  "bundledFetchBroken": [
+    "const response = await fetch(chrome.runtime.getURL(path));",
+    "const response = await fetch(chrome.runtime.getURL('nope/' + path));"
+  ],
+  "bridgeEventRenamed": [
+    "const PAGE_FUNCTION_REQUEST_EVENT = 'ytar2e:call-page-function';",
+    "const PAGE_FUNCTION_REQUEST_EVENT = 'ytar2e:renamed-event';"
+  ],
+  "equipmentDefaultSortOff": [
+    "function compareEquipmentDefault(",
+    "function compareEquipmentDefault() { return 0; }\n  function __unusedCompareEquipmentDefault("
+  ],
+  "skillDefaultSortOff": [
+    "function compareSkillDefault(",
+    "function compareSkillDefault() { return 0; }\n  function __unusedCompareSkillDefault("
+  ],
+  "linkSummaryUndoNoop": [
+    "function appendLinkSummaryToSheetWithUndo(",
+    "function appendLinkSummaryToSheetWithUndo() { return false; }\n  function __unusedLinkUndo("
+  ],
+  "purchaseAllButtonNoop": [
+    "const result = appendEquippedEquipmentPurchasesToCashbookWithUndo(document, window);",
+    "const result = { count: 0, total: 0, alreadyRecorded: false };"
+  ],
+  "favoritesNeverPersisted": [
+    "await storageSet(favoriteRecordKey(kind, id), enabled);",
+    "void 0;"
+  ],
+  "hokanjoIppanSkillBroken": [
+    "callWindowFunction(targetWindow, 'addLineippanSkill');",
+    "throw new Error('mutated ippan');"
+  ],
+  "slotResetUndoOff": [
+    "return equipmentSheetActionWithUndo('消去しました', () => clearSlot(slot, rootDocument, targetWindow), slot, rootDocument, targetWindow);",
+    "return clearSlot(slot, rootDocument, targetWindow);"
+  ],
+  "characterLevelOverrideNotSaved": [
+    "if (key) await storageSet(key, state.characterLevelOverride);",
+    "void 0;"
+  ],
+  "uiDuplicateCallPath": [
+    "state.equipment.push(copy);",
+    "void copy;"
+  ],
+  "uiDeleteCallPath": [
+    "state.equipment = state.equipment.filter(entry => entry.id !== item.id);",
+    "state.equipment = state.equipment;"
+  ]
+}

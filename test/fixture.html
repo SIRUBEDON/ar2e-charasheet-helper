@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- Handwritten field schema checked against the public blank editor on 2026-11-24. -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AR2E equipment helper fixture</title>
+</head>
+<body>
+  <main>
+    <input type="text" name="armamentHandRName" value="">
+    <input type="number" name="armamentHandRWeight" value="">
+    <input type="number" name="armamentHandRAcc" value="">
+    <input type="number" name="armamentHandRAtk" value="">
+    <input type="number" name="armamentHandREva" value="">
+    <input type="number" name="armamentHandRDef" value="">
+    <input type="number" name="armamentHandRMDef" value="">
+    <input type="number" name="armamentHandRIni" value="">
+    <input type="number" name="armamentHandRMove" value="">
+    <input type="text" name="armamentHandRRange" value="">
+    <input type="text" name="armamentHandRType" value="">
+    <input type="text" name="armamentHandRUsage" value="">
+    <textarea name="armamentHandRNote"></textarea>
+
+    <input type="text" name="armamentHandLName" value="">
+    <input type="number" name="armamentHandLWeight" value="">
+    <input type="number" name="armamentHandLAcc" value="">
+    <input type="number" name="armamentHandLAtk" value="">
+    <input type="number" name="armamentHandLEva" value="">
+    <input type="number" name="armamentHandLDef" value="">
+    <input type="number" name="armamentHandLMDef" value="">
+    <input type="number" name="armamentHandLIni" value="">
+    <input type="number" name="armamentHandLMove" value="">
+    <input type="text" name="armamentHandLRange" value="">
+    <input type="text" name="armamentHandLType" value="">
+    <input type="text" name="armamentHandLUsage" value="">
+    <textarea name="armamentHandLNote"></textarea>
+
+    <input type="text" name="armamentBodyName" value="">
+    <input type="number" name="armamentBodyWeight" value="">
+    <input type="number" name="armamentBodyAcc" value="">
+    <input type="number" name="armamentBodyAtk" value="">
+    <input type="number" name="armamentBodyEva" value="">
+    <input type="number" name="armamentBodyDef" value="">
+    <input type="number" name="armamentBodyMDef" value="">
+    <input type="number" name="armamentBodyIni" value="">
+    <input type="number" name="armamentBodyMove" value="">
+    <input type="text" name="armamentBodyType" value="">
+    <input type="text" name="armamentBodyUsage" value="">
+    <textarea name="armamentBodyNote"></textarea>
+
+    <table id="skills-table">
+      <tbody data-skill-row="1"><tr><td colspan="9">
+        <input type="text" name="skill1Name" value="">
+        <input type="number" name="skill1Lv" value="5">
+        <input type="text" name="skill1Timing" value="" list="list-timing">
+        <input type="text" name="skill1Roll" value="" list="list-roll">
+        <input type="text" name="skill1Target" value="" list="list-target">
+        <input type="text" name="skill1Range" value="" list="list-range">
+        <input type="number" name="skill1Cost" value="">
+        <input type="text" name="skill1Reqd" value="" list="list-reqd">
+      </td></tr><tr><td colspan="9">
+        <select name="skill1Type">
+          <option value=""></option>
+          <option value="general">一般</option>
+          <option value="race">種族</option>
+          <option value="style">流派</option>
+          <option value="faith">天恵</option>
+          <option value="geis">誓約</option>
+          <option value="add">他スキル</option>
+          <option value="ウォーリア">ウォーリア</option>
+        </select>
+        <input type="text" name="skill1Category" value="" list="list-category">
+        <input type="text" name="skill1Note" value="">
+      </td></tr></tbody>
+
+      <tbody data-skill-row="2"><tr><td colspan="9">
+        <input type="text" name="skill2Name" value="">
+        <input type="number" name="skill2Lv" value="">
+        <input type="text" name="skill2Timing" value="" list="list-timing">
+        <input type="text" name="skill2Roll" value="" list="list-roll">
+        <input type="text" name="skill2Target" value="" list="list-target">
+        <input type="text" name="skill2Range" value="" list="list-range">
+        <input type="number" name="skill2Cost" value="">
+        <input type="text" name="skill2Reqd" value="" list="list-reqd">
+      </td></tr><tr><td colspan="9">
+        <select name="skill2Type">
+          <option value=""></option>
+          <option value="general">一般</option>
+          <option value="race">種族</option>
+          <option value="style">流派</option>
+          <option value="faith">天恵</option>
+          <option value="geis">誓約</option>
+          <option value="add">他スキル</option>
+        </select>
+        <input type="text" name="skill2Category" value="" list="list-category">
+        <input type="text" name="skill2Note" value="">
+      </td></tr></tbody>
+    </table>
+    <input type="hidden" name="skillNum" value="2">
+
+    <textarea name="cashbook"></textarea>
+    <textarea name="items"></textarea>
+    <textarea name="battleOtherNote"></textarea>
+      <input type="text" name="armamentHeadName" value="">
+    <input type="text" name="armamentHeadWeight" value="">
+    <input type="text" name="armamentHeadAcc" value="">
+    <input type="text" name="armamentHeadAtk" value="">
+    <input type="text" name="armamentHeadEva" value="">
+    <input type="text" name="armamentHeadDef" value="">
+    <input type="text" name="armamentHeadMDef" value="">
+    <input type="text" name="armamentHeadIni" value="">
+    <input type="text" name="armamentHeadMove" value="">
+    <input type="text" name="armamentHeadRange" value="">
+    <input type="text" name="armamentHeadType" value="">
+    <input type="text" name="armamentHeadUsage" value="">
+    <input type="text" name="armamentHeadNote" value="">
+    <input type="text" name="armamentBodyRange" value="">
+    <input type="text" name="armamentSubName" value="">
+    <input type="text" name="armamentSubWeight" value="">
+    <input type="text" name="armamentSubAcc" value="">
+    <input type="text" name="armamentSubAtk" value="">
+    <input type="text" name="armamentSubEva" value="">
+    <input type="text" name="armamentSubDef" value="">
+    <input type="text" name="armamentSubMDef" value="">
+    <input type="text" name="armamentSubIni" value="">
+    <input type="text" name="armamentSubMove" value="">
+    <input type="text" name="armamentSubRange" value="">
+    <input type="text" name="armamentSubType" value="">
+    <input type="text" name="armamentSubUsage" value="">
+    <input type="text" name="armamentSubNote" value="">
+    <input type="text" name="armamentOtherName" value="">
+    <input type="text" name="armamentOtherWeight" value="">
+    <input type="text" name="armamentOtherAcc" value="">
+    <input type="text" name="armamentOtherAtk" value="">
+    <input type="text" name="armamentOtherEva" value="">
+    <input type="text" name="armamentOtherDef" value="">
+    <input type="text" name="armamentOtherMDef" value="">
+    <input type="text" name="armamentOtherIni" value="">
+    <input type="text" name="armamentOtherMove" value="">
+    <input type="text" name="armamentOtherRange" value="">
+    <input type="text" name="armamentOtherType" value="">
+    <input type="text" name="armamentOtherUsage" value="">
+    <input type="text" name="armamentOtherNote" value="">
+  </main>
+  <script>
+    window.__calcBattleCalls = 0;
+    window.__calcCashCalls = 0;
+    window.__calcWeightCalls = 0;
+    window.__calcSkillsCalls = 0;
+    window.__calcLvUpSkillsCalls = 0;
+    window.__addSkillCalls = 0;
+    window.calcBattle = function () {
+      window.__calcBattleCalls += 1;
+    };
+    window.calcCash = function () {
+      window.__calcCashCalls += 1;
+    };
+    window.calcWeight = function () {
+      window.__calcWeightCalls += 1;
+    };
+    window.calcSkills = function () {
+      window.__calcSkillsCalls += 1;
+    };
+    window.calcLvUpSkills = function () {
+      window.__calcLvUpSkillsCalls += 1;
+    };
+    window.addSkill = function () {
+      const next = Number(document.querySelector('[name="skillNum"]').value) + 1;
+      document.querySelector('[name="skillNum"]').value = String(next);
+      const row = document.createElement('tbody');
+      row.dataset.skillRow = String(next);
+      row.innerHTML = [
+        '<tr><td colspan="9">',
+        `<input type="text" name="skill${next}Name" value="">`,
+        `<input type="number" name="skill${next}Lv" value="">`,
+        `<input type="text" name="skill${next}Timing" value="" list="list-timing">`,
+        `<input type="text" name="skill${next}Roll" value="" list="list-roll">`,
+        `<input type="text" name="skill${next}Target" value="" list="list-target">`,
+        `<input type="text" name="skill${next}Range" value="" list="list-range">`,
+        `<input type="number" name="skill${next}Cost" value="">`,
+        `<input type="text" name="skill${next}Reqd" value="" list="list-reqd">`,
+        '</td></tr><tr><td colspan="9">',
+        `<select name="skill${next}Type"><option value=""></option><option value="general">一般</option><option value="race">種族</option><option value="add">他スキル</option></select>`,
+        `<input type="text" name="skill${next}Category" value="" list="list-category">`,
+        `<input type="text" name="skill${next}Note" value="">`,
+        '</td></tr>'
+      ].join('');
+      document.getElementById('skills-table').appendChild(row);
+      window.__addSkillCalls += 1;
+    };
+    window.renumberSkillRows = function () {
+      const rows = document.querySelectorAll('#skills-table > tbody');
+      rows.forEach((row, index) => {
+        row.querySelectorAll('[name]').forEach(field => {
+          field.name = field.name.replace(/^skill[0-9]+/, `skill${index + 1}`);
+        });
+      });
+      document.querySelector('[name="skillNum"]').value = String(rows.length);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "繧・→繧ｷ繝ｼ繝・繧ｭ繝｣繝ｩ繧ｯ繧ｿ繝ｼ菫晉ｮ｡謇蟇ｾ蠢・AR2E 繝・・繧ｿ繝代Ξ繝・ヨ",
+  "version": "0.3.0",
+  "description": "AR2E繧ｭ繝｣繝ｩ繧ｯ繧ｿ繝ｼ邱ｨ髮・判髱｢縺ｮ陬・ｙ蜩√・繧ｹ繧ｭ繝ｫ繝ｻ繧｢繧､繝・Β蜈･蜉帙ｒ蛟呵｣懈､懃ｴ｢縺ｨJSON繝・・繧ｿ繝吶・繧ｹ縺ｧ謾ｯ謠ｴ縺励∪縺吶・,
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://yutorize.work/ytsheet/ar2e/*",
+        "https://yutorize.2-d.jp/ytsheet/ar2e/*",
+        "https://charasheet.vampire-blood.net/ara2_pc_making.html*"
+      ],
+      "js": [
+        "src/main-world.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://yutorize.work/ytsheet/ar2e/*",
+        "https://yutorize.2-d.jp/ytsheet/ar2e/*",
+        "https://charasheet.vampire-blood.net/ara2_pc_making.html*"
+      ],
+      "js": [
+        "src/content/constants.js",
+        "src/content/state.js",
+        "src/content/domain/core.js",
+        "src/content/domain/equipment.js",
+        "src/content/domain/skill.js",
+        "src/content/domain/item.js",
+        "src/content/domain/dedupe.js",
+        "src/content/domain/search.js",
+        "src/content/app/documents.js",
+        "src/content/app/warnings.js",
+        "src/content/app/filters.js",
+        "src/content/app/favorites.js",
+        "src/content/sheet/fields.js",
+        "src/content/sheet/equipment.js",
+        "src/content/sheet/cashbook.js",
+        "src/content/sheet/inventory.js",
+        "src/content/sheet/link.js",
+        "src/content/sheet/skills.js",
+        "src/content/storage/browser.js",
+        "src/content/storage/file-handles.js",
+        "src/content/storage/documents.js",
+        "src/content/storage/backup.js",
+        "src/content/storage/import.js",
+        "src/content/ui/dom.js",
+        "src/content/ui/cards.js",
+        "src/content/ui/options.js",
+        "src/content/ui/filters.js",
+        "src/content/ui/toast.js",
+        "src/content/ui/panel.js",
+        "src/content/ui/equipment-tab.js",
+        "src/content/ui/skill-tab.js",
+        "src/content/ui/item-tab.js",
+        "src/content/ui/bulk-sheet.js",
+        "src/content/ui/data-tab.js",
+        "src/content/ui/suggest.js",
+        "src/content/api.js",
+        "src/content/main.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/equipment.json",
+        "data/skills.json",
+        "data/items.json"
+      ],
+      "matches": [
+        "https://yutorize.work/*",
+        "https://yutorize.2-d.jp/*",
+        "https://charasheet.vampire-blood.net/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

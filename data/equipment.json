@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "equipment": [
+    {
+      "id": "sample-hand-weapon-a",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル片手武器A",
+      "slots": [
+        "HandR",
+        "HandL"
+      ],
+      "region": "エリンディル大陸西方",
+      "equipLevel": 1,
+      "weight": 6,
+      "acc": -1,
+      "atk": 7,
+      "eva": 0,
+      "def": 0,
+      "mdef": 0,
+      "ini": 0,
+      "move": 0,
+      "range": "至近",
+      "type": "長剣",
+      "usage": "片",
+      "classRestriction": "",
+      "price": 150,
+      "note": "動作確認用の片手武器サンプル。実データではありません。",
+      "effectMemo": ""
+    },
+    {
+      "id": "sample-light-weapon-a",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル軽量武器A",
+      "slots": [
+        "HandR",
+        "HandL"
+      ],
+      "region": "エリンディル大陸西方",
+      "equipLevel": 1,
+      "weight": 3,
+      "acc": 0,
+      "atk": 5,
+      "eva": 0,
+      "def": 0,
+      "mdef": 0,
+      "ini": 0,
+      "move": 0,
+      "range": "至近",
+      "type": "短剣",
+      "usage": "片",
+      "classRestriction": "",
+      "price": 80,
+      "note": "動作確認用の軽量武器サンプル。実データではありません。",
+      "effectMemo": "",
+      "link": {
+        "tag": "サンプルリンク装備",
+        "threshold": 2,
+        "effect": "動作確認用のリンク装備効果。実データではありません。"
+      }
+    },
+    {
+      "id": "sample-shield-a",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル盾A",
+      "slots": [
+        "HandR",
+        "HandL"
+      ],
+      "region": "エリンディル大陸西方",
+      "equipLevel": 2,
+      "weight": 4,
+      "acc": 0,
+      "atk": 0,
+      "eva": 0,
+      "def": 4,
+      "mdef": 0,
+      "ini": 0,
+      "move": -1,
+      "range": "―",
+      "type": "盾",
+      "usage": "片",
+      "classRestriction": "",
+      "price": 120,
+      "note": "動作確認用の盾サンプル。実データではありません。",
+      "effectMemo": "",
+      "link": {
+        "tag": "サンプルリンク装備",
+        "threshold": 2,
+        "effect": "動作確認用のリンク装備効果。実データではありません。"
+      }
+    },
+    {
+      "id": "sample-body-armor-a",
+      "createdAt": "2026-07-02T00:00:00.000Z",
+      "updatedAt": "2026-07-02T00:00:00.000Z",
+      "name": "サンプル胴防具A",
+      "slots": [
+        "Body"
+      ],
+      "region": "エリンディル大陸西方",
+      "equipLevel": 1,
+      "weight": 5,
+      "acc": 0,
+      "atk": 0,
+      "eva": 0,
+      "def": 4,
+      "mdef": 0,
+      "ini": 0,
+      "move": 0,
+      "range": "―",
+      "type": "防具",
+      "usage": "胴部",
+      "classRestriction": "",
+      "price": 100,
+      "note": "動作確認用の胴部防具サンプル。実データではありません。",
+      "effectMemo": ""
+    }
+  ]
+}
